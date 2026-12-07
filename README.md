@@ -18,7 +18,7 @@ For the data-dependent exercises, place `MES1E6.xlsx` and `MES3E4.xlsx` workbook
 
 [Autosaves](autosaves/) contains earlier `.asv` drafts and a `savepath` experiment that attempts to save the MATLAB search path.
 
-## Selected MATLAB plots### Outward normals on a sphere
+## Selected MATLAB plots
 
 ![A colored 3D sphere with arrows pointing outward from its surface](images/sphere-outward-normals.png)
 
