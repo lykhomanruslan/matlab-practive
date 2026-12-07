@@ -1,0 +1,59 @@
+% Exercise 5(c)
+close all
+clearvars
+clc
+
+% constants
+k = 101;    
+m = 1;      
+c = 2;   
+
+% initial conditions
+x0 = 1;   
+v0 = 0;   
+
+% time interval for plotting
+t = linspace(0, 10, 4000);
+
+% UNDAMPED
+% Convert to first-order system: y = [x; v], v = x'
+ode_undamped = @(t,y) [y(2); -(k/m)*y(1)];
+
+y0 = [x0; v0];
+[tU, yU] = ode45(ode_undamped, [t0 t1], y0);
+
+xU = yU(:,1);   % displacement
+
+% UNDERDAMPED
+ode_underdamped = @(t,y) [y(2); -(c/m)*y(2) - (k/m)*y(1)];
+
+[tD, yD] = ode45(ode_underdamped, [t0 t1], y0);
+
+xD = yD(:,1);
+
+%% ----- AMPLITUDE curve for underdamped (envelope) -----
+alpha = c/(2*m);                      % decay rate
+omega_d = sqrt(k/m - alpha^2);        % damped frequency
+
+% x(t)=e^(-alpha t)(C1 cos(omega_d t)+C2 sin(omega_d t))
+C1 = x0;
+C2 = (v0 + alpha*C1)/omega_d;
+
+R = sqrt(C1^2 + C2^2);                % constant amplitude factor
+A = R*exp(-alpha*t);                  % amplitude curve (positive)
+
+%% ----- Plot in the same figure -----
+figure
+plot(tU, xU, 'LineWidth', 1.5)
+hold on
+plot(tD, xD, 'LineWidth', 1.5)
+plot(t,  A,  'LineWidth', 1.5)        % amplitude curve
+grid on
+xlabel('t')
+ylabel('x(t)')
+title('Undamped and underdamped oscillation, plus amplitude curve')
+legend('Undamped x(t)', 'Underdamped x(t)', 'Amplitude of underdamped', ...
+       'Location', 'best')
+
+% show initial point
+plot(0, x0, 'o', 'MarkerSize', 7, 'LineWidth', 1.5)
