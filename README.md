@@ -17,3 +17,21 @@ Some exercises use Symbolic Math Toolbox, prompt for input, or save figures. Scr
 For the data-dependent exercises, place `MES1E6.xlsx` and `MES3E4.xlsx` workbooks in `data_fitting/`, and `Ex7.mat` in `linear_algebra/`.
 
 [Autosaves](autosaves/) contains earlier `.asv` drafts and a `savepath` experiment that attempts to save the MATLAB search path.
+
+## Selected MATLAB plots### Outward normals on a sphere
+
+![A colored 3D sphere with arrows pointing outward from its surface](images/sphere-outward-normals.png)
+
+The arrows follow the outward unit normals used to calculate flux through the sphere. [MATLAB script](calculus/paraboloid_surface_area_and_spherical_flux.m)
+
+### Expansion and rotation in vector fields
+
+![Three arrow plots showing a field that expands, one that rotates, and their sum](images/vector-fields.png)
+
+The same arrow scale makes it possible to compare the expanding field, the rotating field, and their sum side by side. [MATLAB script](calculus/vector_fields_and_midpoint_double_integration.m)
+
+### Three oscillator damping regimes
+
+![Displacement over time for undamped, overdamped, and critically damped oscillators](images/oscillator-damping.png)
+
+The undamped oscillator keeps moving, while the overdamped and critically damped models return to equilibrium at different rates. [MATLAB script](differential_equations/oscillator_damping_regimes.m)
